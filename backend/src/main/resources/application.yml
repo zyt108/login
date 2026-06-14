@@ -1,0 +1,82 @@
+server:
+  port: 8081
+
+spring:
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 10MB
+  datasource:
+    url: jdbc:h2:mem:testdb;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+    database-platform: org.hibernate.dialect.H2Dialect
+
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+
+cart:
+  storage: jpa
+
+cache:
+  product:
+    enabled: false
+
+notification:
+  sms:
+    enabled: true
+
+upload:
+  dir: uploads
+  max-size-mb: 5
+  allowed-extensions: jpg,jpeg,png,gif,webp
+
+payment:
+  gateway: third-party
+  pending-timeout-minutes: 15
+  wechat:
+    mode: simulated
+    app-id: ${WECHAT_APP_ID:}
+    mch-id: ${WECHAT_MCH_ID:}
+    api-key: ${WECHAT_API_KEY:}
+    notify-url: ${WECHAT_NOTIFY_URL:http://localhost:8081/api/v1/payments/wechat/notify}
+
+logistics:
+  provider: kdniao
+
+order:
+  pending-timeout-minutes: 30
+  maintenance-interval-ms: 60000
+
+inventory:
+  low-stock-threshold: 10
+
+auth:
+  password-reset:
+    expose-code: true
+
+jwt:
+  secret: your-256-bit-secret-key-here-must-be-at-least-32-characters
+  expiration: 86400000
+
+logging:
+  level:
+    com.example.ecommerce: DEBUG
+    org.springframework.security: INFO

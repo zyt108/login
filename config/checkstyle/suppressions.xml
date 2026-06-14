@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<!DOCTYPE suppressions PUBLIC
+    "-//Checkstyle//DTD SuppressionFilter Configuration 1.2//EN"
+    "https://checkstyle.org/dtds/suppressions_1_2.dtd">
+<suppressions>
+    <!-- Spring Boot 启动类 -->
+    <suppress checks="HideUtilityClassConstructor" files="EcommercePlatformApplication\.java"/>
+
+    <!-- JPA 实体与 Spring Controller 常用 star import -->
+    <suppress checks="AvoidStarImport" files="[/\\]domain[/\\].*\.java"/>
+    <suppress checks="AvoidStarImport" files="[/\\]controller[/\\].*\.java"/>
+
+    <!-- try/catch 与 ifPresent 链式写法 -->
+    <suppress checks="RightCurly" files="[/\\]service[/\\].*\.java"/>
+</suppressions>

@@ -1,0 +1,29 @@
+# Build
+backend/target/
+frontend/dist/
+frontend/node_modules/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Runtime uploads
+backend/uploads/
+uploads/
+
+# Logs & env
+*.log
+.env
+.env.local
+.env.*.local
+
+# Temp
+*.tmp
+frontend/public/demo/_t.jpg

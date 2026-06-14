@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<FindBugsFilter>
+
+    <Match>
+        <Bug pattern="EI_EXPOSE_REP"/>
+        <Class name="~com\.example\.ecommerce\..*"/>
+    </Match>
+
+    <Match>
+        <Bug pattern="EI_EXPOSE_REP2"/>
+        <Class name="~com\.example\.ecommerce\..*"/>
+    </Match>
+
+    <Match>
+        <Bug pattern="SE_BAD_FIELD"/>
+        <Class name="~.*Config(uration)?"/>
+    </Match>
+
+    <Match>
+        <Bug pattern="SE_BAD_FIELD_STORE"/>
+        <Class name="~.*Service"/>
+    </Match>
+
+    <Match>
+        <Bug pattern="EI_EXPOSE_REP"/>
+        <Class name="~.*Test(s)?"/>
+    </Match>
+
+    <Match>
+        <Bug pattern="EI_EXPOSE_REP2"/>
+        <Class name="~.*Test(s)?"/>
+    </Match>
+
+</FindBugsFilter>
